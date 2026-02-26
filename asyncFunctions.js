@@ -3,7 +3,7 @@ function fetchData(email,password,callback){
     setTimeout(()=>{
         const success=true;
         if(success){
-            callback(null,{id:101, email:"student@uni.edu"});
+            callback(null,{userId:101, email});
         } else{
             callback("Failed to fetch student", null);
         }
@@ -23,7 +23,7 @@ function fetchExam(userId,callback){
 }
 
 function loadStudentCallback(){
-    fetchData("student@uni.edu","Password",(err,user)=>{
+    fetchData("student1@uni.edu","Password",(err,user)=>{
         if(err){
             console.log("Error: ", err);
             return;
@@ -45,25 +45,25 @@ function loadStudentCallback(){
         });
     });
 }
-//loadStudentCallback()
+//loadStudentCallback();
 
 
 //Promise
 function userPromise(email,password){
-    return new Promise((resolve,recejt)=>{
+    return new Promise((resolve,reject)=>{
         setTimeout(()=>{
             const success=true;
             if(success){
                 resolve({userId:101,email});
             }
             else{
-                recejt("Invalid credentials");
+                reject("Invalid credentials");
             }
         },1000);
     });
 }
 
-function fetchProfile(userId){
+function fetchProfilePromise(userId){
     return new Promise((resolve)=>{
         setTimeout(()=>{
             resolve({userId, name:"Student 1", role:"Student"});
@@ -71,7 +71,7 @@ function fetchProfile(userId){
     });
 }
 
-function fetchExam(userId){
+function fetchExaPromise(userId){
     return new Promise((resolve)=>{
         setTimeout(()=>{
             resolve(["New Exam","Update"]);
@@ -83,11 +83,11 @@ function loadStudentPromises(){
     userPromise("student1@uni.edu","Password")
         .then(user=>{
             console.log("Logged in:", user);
-            return fetchProfile(user.userId);
+            return fetchProfilePromise(user.userId);
         })
         .then(profile=>{
             console.log("Profile: ", profile);
-            return fetchProfile(profile.userId);
+            return fetchExaPromise(profile.userId);
         })
         .then(exam=>{
             console.log("Exam: ",exam);
@@ -114,7 +114,7 @@ async function loadStudent() {
         console.log("Error: ", error);
     }
 }
-loadStudent();
+//loadStudent();
 /*
         Callbacks - function passed in another function 
         Promises - object representing future value
